@@ -101,3 +101,11 @@ PLAYWRIGHT_JSON_OUTPUT_FILE=playwright-report.json npm test
 ```
 
 *(Requires Chromium installed via `npx playwright install chromium`.)*
+
+---
+
+## Documentation Links
+
+- **System Design:** [DESIGN.md](./DESIGN.md)
+- **AI Usage Disclosure:** [AI_USAGE.md](./AI_USAGE.md)
+- **Backend API Setup:** [https://github.com/MaulikMhatre/apexgrid-wms-api](https://github.com/MaulikMhatre/apexgrid-wms-api)

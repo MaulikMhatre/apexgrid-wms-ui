@@ -38,6 +38,31 @@ export function App() {
             <Route path="/register" element={<RegisterPage />} />
 
             <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AppShell>
+                    <RoleGate allowedRoles={["ADMIN"]}>
+                      <MapPage />
+                    </RoleGate>
+                  </AppShell>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/technician"
+              element={
+                <ProtectedRoute>
+                  <AppShell>
+                    <RoleGate allowedRoles={["ADMIN", "TECHNICIAN"]}>
+                      <MapPage />
+                    </RoleGate>
+                  </AppShell>
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
               path="/map"
               element={
                 <ProtectedRoute>

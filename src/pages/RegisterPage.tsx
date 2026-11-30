@@ -1,13 +1,15 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { UserPlus, CheckCircle2, AlertCircle, Shield } from "lucide-react";
-import { apiFetch, ApiException } from "../lib/api";
+import { Link, useNavigate } from "react-router-dom";
+import { CheckCircle2, AlertCircle, Shield } from "lucide-react";
+import { apiFetch, ApiException, setTokens } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 
 export const RegisterPage: React.FC = () => {
-  const { user } = useAuth();
+  const { user, login } = useAuth();
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
+  const [role, setRole] = useState<"TECHNICIAN" | "AUDITOR" | "ADMIN">("TECHNICIAN");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -31,20 +33,37 @@ export const RegisterPage: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const res = await apiFetch<{ message: string }>(
+      const res = await apiFetch<{
+        access?: string;
+        refresh?: string;
+        message?: string;
+      }>(
         "/api/v1/auth/register/",
         {
           method: "POST",
           body: JSON.stringify({
             username: username.trim().toLowerCase(),
             email: email.trim(),
+            role,
             password,
             confirm_password: confirmPassword,
           }),
         },
         false
       );
-      setSuccessMsg(res.message);
+      if (res.access && res.refresh) {
+        setTokens(res.access, res.refresh);
+        const loggedIn = await login(username.trim().toLowerCase(), password);
+        const target =
+          loggedIn.role === "ADMIN"
+            ? "/admin"
+            : loggedIn.role === "AUDITOR"
+            ? "/auditor"
+            : "/technician";
+        navigate(target, { replace: true });
+        return;
+      }
+      setSuccessMsg(res.message || "Account created.");
     } catch (err) {
       if (err instanceof ApiException) {
         setErrorMsg(err.envelope.message);
@@ -118,11 +137,20 @@ export const RegisterPage: React.FC = () => {
               </div>
             )}
 
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Self-registered accounts are created in a <span className="font-mono font-semibold">PENDING</span>{" "}
-              (inactive) state until an Administrator activates them and assigns a role in{" "}
-              <span className="font-mono">/users</span>.
-            </p>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Role *
+              </label>
+              <select
+                value={role}
+                onChange={(e) => setRole(e.target.value as "TECHNICIAN" | "AUDITOR" | "ADMIN")}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#ff5a36]"
+              >
+                <option value="TECHNICIAN">Technician (/technician)</option>
+                <option value="AUDITOR">Auditor (/auditor)</option>
+                <option value="ADMIN">Admin (/admin)</option>
+              </select>
+            </div>
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">

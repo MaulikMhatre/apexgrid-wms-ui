@@ -8,7 +8,9 @@ export const LoginPage: React.FC = () => {
   const { user, login, sessionExpired, clearSessionExpired } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname || "/map";
+  const fromState = (location.state as { from?: { pathname: string } } | null)?.from?.pathname;
+  const roleHome = (role: string) =>
+    role === "ADMIN" ? "/admin" : role === "AUDITOR" ? "/auditor" : "/technician";
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -17,7 +19,7 @@ export const LoginPage: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   if (user) {
-    return <Navigate to={from} replace />;
+    return <Navigate to={fromState || roleHome(user.role)} replace />;
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -30,8 +32,8 @@ export const LoginPage: React.FC = () => {
     setErrorMsg(null);
     clearSessionExpired();
     try {
-      await login(username.trim().toLowerCase(), password);
-      navigate(from, { replace: true });
+      const loggedIn = await login(username.trim().toLowerCase(), password);
+      navigate(fromState || roleHome(loggedIn.role), { replace: true });
     } catch (err) {
       if (err instanceof ApiException) {
         setErrorMsg(err.envelope.message);

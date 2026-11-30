@@ -1,5 +1,6 @@
-import React, { Suspense, lazy } from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { startKeepAlive } from "./lib/keepAlive";
 import { AuthProvider } from "./context/AuthContext";
 import { WarehouseProvider } from "./context/WarehouseContext";
 import { ProtectedRoute, RoleGate } from "./components/RouteGuards";
@@ -24,6 +25,8 @@ const PageFallback = () => (
 );
 
 export function App() {
+  useEffect(() => startKeepAlive(), []);
+
   return (
     <ErrorBoundary>
       <BrowserRouter>

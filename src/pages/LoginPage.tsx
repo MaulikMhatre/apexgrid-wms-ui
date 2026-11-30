@@ -44,50 +44,63 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-        <div className="flex items-center gap-2.5 mb-6">
-          <div className="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center font-mono font-bold text-emerald-400 text-sm">
-            AG
-          </div>
-          <div>
-            <h1 className="text-lg font-bold text-slate-900">ApexGrid Operator Sign In</h1>
-            <p className="text-xs text-slate-500">5×5 Automated Warehouse Management</p>
-          </div>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-[#14171c] via-[#1e2530] to-[#14171c] flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden selection:bg-[#ff5a36] selection:text-white">
+      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 -left-24 w-[440px] h-[440px] rounded-full bg-slate-500/15 blur-[120px]" />
+        <div className="absolute -bottom-32 -right-24 w-[400px] h-[400px] rounded-full bg-[#ff5a36]/15 blur-[120px]" />
+      </div>
 
-        {sessionExpired && !errorMsg && (
-          <div className="mb-4 flex items-start gap-2.5 p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-sm">
-            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            <span>Your session expired. Please sign in again to continue.</span>
-          </div>
-        )}
-
-        {errorMsg && (
-          <div className="mb-4 flex items-start gap-2.5 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-sm">
-            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            <span>{errorMsg}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">
-              Username
-            </label>
-            <input
-              type="text"
-              required
-              autoComplete="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="e.g. demo_technician"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+      <div className="animate-fade-up relative z-10 w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+        <div className="h-1.5 w-full bg-gradient-to-r from-slate-700 via-slate-500 to-[#ff5a36]" />
+        <div className="p-7 sm:p-9">
+          <div className="flex items-center gap-3.5 mb-7">
+            <img
+              src="/logo.png"
+              alt="ApexGrid Logistics"
+              className="w-11 h-11 rounded-xl object-cover shrink-0 border border-slate-200 shadow-sm"
             />
+            <div>
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
+                Operator Sign In
+              </h1>
+              <p className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">
+                ApexGrid 5×5 Automated WMS
+              </p>
+            </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">
+          {sessionExpired && !errorMsg && (
+            <div className="mb-4 flex items-start gap-2.5 p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+              <span>Your session expired. Please sign in again to continue.</span>
+            </div>
+          )}
+
+          {errorMsg && (
+            <div className="mb-4 flex items-start gap-2.5 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-sm">
+              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Username
+              </label>
+              <input
+                type="text"
+                required
+                autoComplete="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="e.g. demo_technician"
+                className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-base focus:outline-none focus:ring-2 focus:ring-[#ff5a36] focus:bg-white transition-all"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
               Password
             </label>
             <div className="relative">
@@ -125,13 +138,14 @@ export const LoginPage: React.FC = () => {
           </button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-          <Link to="/" className="hover:text-slate-900">
+        <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-sm text-slate-600">
+          <Link to="/" className="hover:text-slate-900 font-medium">
             ← Back to Overview
           </Link>
-          <Link to="/register" className="font-medium text-slate-900 hover:underline">
+          <Link to="/register" className="font-bold text-[#ff5a36] hover:underline">
             Request Access
           </Link>
+        </div>
         </div>
       </div>
     </div>

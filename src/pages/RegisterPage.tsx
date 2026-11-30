@@ -58,34 +58,47 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-        <div className="flex items-center gap-2.5 mb-4">
-          <div className="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center text-emerald-400">
-            <UserPlus className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold text-slate-900">Operator Registration</h1>
-            <p className="text-xs text-slate-500">Admin-approved RBAC provisioning</p>
-          </div>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-[#14171c] via-[#1e2530] to-[#14171c] flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden selection:bg-[#ff5a36] selection:text-white">
+      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 -left-24 w-[440px] h-[440px] rounded-full bg-slate-500/15 blur-[120px]" />
+        <div className="absolute -bottom-32 -right-24 w-[400px] h-[400px] rounded-full bg-[#ff5a36]/15 blur-[120px]" />
+      </div>
 
-        {user?.role === "ADMIN" && (
-          <div className="mb-4 p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5">
-              <Shield className="w-4 h-4 shrink-0" />
-              Signed in as Admin. Provision active users directly:
-            </span>
-            <Link to="/users" className="font-semibold underline shrink-0">
-              Go to /users
-            </Link>
+      <div className="animate-fade-up relative z-10 w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+        <div className="h-1.5 w-full bg-gradient-to-r from-slate-700 via-slate-500 to-[#ff5a36]" />
+        <div className="p-7 sm:p-9">
+          <div className="flex items-center gap-3.5 mb-6">
+            <img
+              src="/logo.png"
+              alt="ApexGrid Logistics"
+              className="w-11 h-11 rounded-xl object-cover shrink-0 border border-slate-200 shadow-sm"
+            />
+            <div>
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
+                Operator Registration
+              </h1>
+              <p className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">
+                Admin-approved RBAC provisioning
+              </p>
+            </div>
           </div>
-        )}
+
+          {user?.role === "ADMIN" && (
+            <div className="mb-4 p-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 text-xs flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5">
+                <Shield className="w-4 h-4 shrink-0 text-[#ff5a36]" />
+                Signed in as Admin. Provision active users directly:
+              </span>
+              <Link to="/users" className="font-bold text-[#ff5a36] underline shrink-0">
+                Go to /users
+              </Link>
+            </div>
+          )}
 
         {successMsg ? (
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-2">
+          <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm space-y-2">
             <div className="flex items-center gap-2 font-semibold">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               Account Pending Approval
             </div>
             <p className="text-xs text-emerald-800 leading-relaxed">{successMsg}</p>
@@ -193,13 +206,14 @@ export const RegisterPage: React.FC = () => {
           </form>
         )}
 
-        <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-          <Link to="/" className="hover:text-slate-900">
+        <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-sm text-slate-600">
+          <Link to="/" className="hover:text-slate-900 font-medium">
             ← Back to Overview
           </Link>
-          <Link to="/login" className="font-medium text-slate-900 hover:underline">
+          <Link to="/login" className="font-bold text-[#ff5a36] hover:underline">
             Sign In
           </Link>
+        </div>
         </div>
       </div>
     </div>
